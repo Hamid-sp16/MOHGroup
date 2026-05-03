@@ -2,6 +2,7 @@ const menuToggle = document.querySelector(".menu-toggle");
 const siteNav = document.querySelector(".site-nav");
 const copyButton = document.querySelector(".copy-button");
 const copyStatus = document.querySelector(".copy-status");
+const revealItems = document.querySelectorAll(".reveal");
 
 if (menuToggle && siteNav) {
   menuToggle.addEventListener("click", () => {
@@ -32,4 +33,20 @@ if (copyButton && copyStatus) {
       copyStatus.textContent = "";
     }, 3000);
   });
+}
+
+if (revealItems.length > 0) {
+  const revealObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.18 }
+  );
+
+  revealItems.forEach((item) => revealObserver.observe(item));
 }
